@@ -1,0 +1,6 @@
+{
+  "name": "Subly — Subscription Manager",
+  "description": "All your subscriptions, under control. Track digital subscriptions, payment schedules, recurring spending, and payment history in one clean dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

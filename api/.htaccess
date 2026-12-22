@@ -1,0 +1,28 @@
+# Prevent Apache/LiteSpeed from 301-redirecting /api/subscriptions -> /api/subscriptions/
+# and block directory listing on resource folders.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+Options -Indexes
+
+# Protect internal environment and .htaccess files
+<FilesMatch "^\.(env|htaccess)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block direct access to internal config/helpers/middleware folders
+  RewriteRule ^(config|helpers|middleware)(/|$) - [F,L]
+  # Stop rewriting once routed to the front controller
+  RewriteRule ^index\.php$ - [L]
+  # Route ALL API requests (even when matching real folder names like subscriptions/,
+  # categories/, payments/, analytics/, activities/, settings/) through api/index.php
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
